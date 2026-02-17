@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>drafts of me</title>
+    <style>
+        :root{
+            --bg:#fbfbf7;
+            --ink:#0f0f10;
+            --muted:#6b6b6b;
+            --pink:#ff3eb5;
+            --card:#ffffff;
+            --shadow: 0 18px 40px rgba(0,0,0,.12);
+            --ring: 0 0 0 2px rgba(255,62,181,.25);
+        }
+
+        html, body { height: 100%; }
+        body{
+            margin:0;
+            background:var(--bg);
+            color:var(--ink);
+            font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .wrap{
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 22px 18px 88px;
+            box-sizing:border-box;
+        }
+
+        .top{
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-between;
+            gap:16px;
+            margin-bottom: 18px;
+        }
+
+        .meta{
+            font-size:16px;
+            letter-spacing:.01em;
+        }
+        .meta b{ font-weight:800; }
+
+        .hint{
+            font-size:12px;
+            color:var(--muted);
+            text-align:right;
+            line-height:1.25;
+            padding-top:2px;
+        }
+
+        .col{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+            margin-top: 28px;
+        }
+
+        .frag{
+            max-width: 64ch;
+            padding: 6px 0;
+        }
+
+        .small{ font-size:13px; color:var(--muted); }
+        .quiet{ color:var(--muted); }
+
+        .node{
+            display:inline-block;
+            padding:2px 6px;
+            border-radius:10px;
+            text-decoration:none;
+            color:var(--ink);
+            cursor:pointer;
+            transition: transform .08s ease, background .08s ease;
+        }
+        .node:hover{
+            transform: translateY(-1px);
+            background: rgba(15,15,16,.05);
+        }
+        .node:focus{ outline:none; box-shadow: var(--ring); }
+
+        .reveal{
+            --reveal: var(--pink);
+            color:transparent;
+            transition: color .12s ease;
+            cursor: help;
+            text-decoration: none;
+            border-bottom: none;
+            border-radius: 6px;
+            padding: 0 2px;
+        }
+        .reveal:hover{
+            color: var(--reveal);
+            background: rgba(255,62,181,.08);
+        }
+
+        a.ext{
+            display:inline-block;
+            position:relative;
+            z-index:2;
+            color:var(--ink);
+            text-decoration: none;
+            border-bottom:2px solid rgba(15,15,16,.25);
+            padding-bottom:1px;
+        }
+        a.ext:hover{
+            border-bottom-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .audio{
+            position:fixed;
+            bottom:18px;
+            right:18px;
+            display:flex;
+            gap:8px;
+            align-items:center;
+            font-size:12px;
+            color:var(--muted);
+            background: rgba(251,251,247,.85);
+            backdrop-filter: blur(6px);
+            padding: 8px 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(15,15,16,.08);
+        }
+
+        .btn{
+            border:none;
+            border-radius:12px;
+            padding:8px 10px;
+            background: rgba(15,15,16,.06);
+            cursor:pointer;
+            color:var(--ink);
+        }
+        .btn:hover{ background: rgba(255,62,181,.10); color: var(--pink); }
+
+        .overlay{
+            position:fixed;
+            inset:0;
+            background: rgba(15,15,16,.22);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            padding:18px;
+            box-sizing:border-box;
+            z-index: 9999;
+        }
+
+        .overlay.open{ display:flex; }
+
+        .card{
+            width:min(780px, 100%);
+            background:var(--card);
+            border-radius:18px;
+            box-shadow: var(--shadow);
+            padding:18px 18px 14px;
+            position:relative;
+        }
+        .card h2{
+            margin:0 0 8px;
+            font-size:16px;
+            letter-spacing:.01em;
+        }
+        .card p{
+            margin:10px 0;
+            color: #1b1b1c;
+        }
+        .card .sub{
+            color:var(--muted);
+            font-size:13px;
+            margin-top:0;
+        }
+
+        .card{
+            width:min(780px, 100%);
+            background:var(--card);
+            border-radius:18px;
+            box-shadow: var(--shadow);
+            padding:18px 18px 14px;
+            position:relative;
+            z-index: 10000;
+        }
+
+        .close{
+            position:absolute;
+            top:12px; right:12px;
+            border:none;
+            background: rgba(15,15,16,.06);
+            color:var(--ink);
+            border-radius:12px;
+            padding:8px 10px;
+            cursor:pointer;
+        }
+        .close:hover{ background: rgba(255,62,181,.10); color: var(--pink); }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top">
+        <div class="meta"><b>drafts of me</b></div>
+        <div class="hint">
+            hover = reveal<br/>
+            click = open a future
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="frag">
+            i keep returning to the same three habits:
+            reading, listening, and asking why.
+            <br/>
+            sometimes i call it curiosity.
+            <br/>
+            sometimes it is just how i cope.
+        </div>
+
+        <div class="frag">
+            touchpoints:
+            <span class="node" data-open="books">books</span>,
+            <span class="node" data-open="code">code</span>,
+            <span class="node" data-open="language">language</span>,
+            <span class="node" data-open="snails">snails</span>,
+            <span class="node" data-open="future">future</span>
+        </div>
+
+        <div class="frag">
+            my name looks like it belongs somewhere i have not been.
+            <br/>
+            <span class="reveal" style="--reveal:#ff3eb5" title="hover">
+          i learned early that distance can live inside a word.
+        </span>
+            <br/>
+            <span class="reveal" style="--reveal:#2563eb" title="hover">
+          i speak russian, but i still feel like i am translating myself.
+        </span>
+        </div>
+
+        <div class="frag">
+            when i was younger, stories felt real enough to make me cry.
+            <br/>
+            i hated how embarrassing that was.
+            <br/>
+            <span class="reveal" style="--reveal:#16a34a" title="hover">
+          now i think that was just my brain practicing closeness.
+        </span>
+        </div>
+
+        <div class="frag">
+            i am scared of throwing up.
+            <br/>
+            <span class="reveal" style="--reveal:#7c3aed" title="hover">
+          sometimes fear is just the body insisting it wants to stay in control.
+        </span>
+            <br/>
+            <span class="reveal" style="--reveal:#0ea5e9" title="hover">
+          i miss snow because it makes everything quiet in a way that feels honest.
+        </span>
+        </div>
+
+        <div class="frag">
+            i love music the way some people love maps.
+            <br/>
+            it shows me where my mind can go.
+            <br/>
+            <a class="ext" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/52I9XAo8nx6ZxAHgBIhanN?si=78f0bba4ff2a4ed2">
+                a playlist i keep returning to
+            </a>
+            <div class="small">external link, but also a window.</div>
+        </div>
+
+        <div class="frag">
+            i want to visit uzbekistan.
+            <br/>
+            not as a tourist.
+            <br/>
+            <span class="reveal" style="--reveal:#ea580c" title="hover">
+          i want to walk around and let the place correct me.
+        </span>
+        </div>
+
+        <div class="frag">
+            a diagram is just honesty arranged on a page.
+            <br/>
+            alternative futures, clickable:
+            <br/>
+            <span class="node" data-open="future1">future: the spymaster</span>
+            <br/>
+            <span class="node" data-open="future2">future: the traveler</span>
+            <br/>
+            <span class="node" data-open="future3">future: the listener</span>
+        </div>
+    </div>
+</div>
+
+<div class="audio">
+    <button class="btn" id="audioBtn" type="button">sound: off</button>
+    <span class="quiet">optional</span>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="card">
+        <button class="close" id="closeBtn" type="button" aria-label="Close">esc</button>
+        <h2 id="modalTitle">title</h2>
+        <p class="sub" id="modalSub">subtitle</p>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    const FUTURES = {
+        books: {
+            title: "books",
+            sub: "where i learned to feel things on purpose",
+            body: `
+          <p>i used to sneak books back into my room like they were contraband.</p>
+          <p>i did not have the vocabulary for what reading gave me, so i called it obsession.</p>
+          <p>it was simpler than admitting i liked being changed by something i could not control.</p>
+        `
+        },
+        code: {
+            title: "code",
+            sub: "logic as a second language",
+            body: `
+          <p>i like systems because they hold still long enough to be understood.</p>
+          <p>cryptography was the first time i saw privacy as something you could build, not just hope for.</p>
+          <p>sometimes i chase certainty. sometimes i just want to protect what matters.</p>
+        `
+        },
+        language: {
+            title: "language",
+            sub: "belonging is not automatic",
+            body: `
+          <p>my last name carries a place i have not visited.</p>
+          <p>i can speak russian, but culture is more than words. it is gestures, jokes, timing, context.</p>
+          <p>disconnection does not mean i do not care. it means i am still reaching.</p>
+        `
+        },
+        snails: {
+            title: "snails",
+            sub: "tiny teachers",
+            body: `
+          <p>i kept snails as pets. it made my sense of time feel less rude.</p>
+          <p>they do not rush. they just keep going. slowly, carefully, and without apology.</p>
+          <p>that changed the way i look at effort. sometimes progress is quiet.</p>
+        `
+        },
+        future: {
+            title: "future",
+            sub: "the tab that never fully closes",
+            body: `
+          <p>i get nervous about what is ahead because it feels like a test i cannot study for.</p>
+          <p>but i keep collecting perspectives. books. music. small observations.</p>
+          <p>maybe that is preparation, just not the kind that comes with a checklist.</p>
+        `
+        },
+        future1: {
+            title: "future: the spymaster",
+            sub: "curiosity that learned how to defend itself",
+            body: `
+          <p>in this version, i take my love of stories and turn it into skill.</p>
+          <p>i build security like it is care. i treat privacy as something people deserve.</p>
+          <p>i stop pretending i need to be fearless. i just need to be consistent.</p>
+        `
+        },
+        future2: {
+            title: "future: the traveler",
+            sub: "not escaping, returning",
+            body: `
+          <p>in this version, i go where my name points, even if it feels awkward at first.</p>
+          <p>i let myself be wrong. i ask questions. i listen for what is familiar.</p>
+          <p>i come back with a calmer relationship to identity, like i finally met it in person.</p>
+        `
+        },
+        future3: {
+            title: "future: the listener",
+            sub: "music as a way of seeing",
+            body: `
+          <p>i keep exploring music because it teaches me that taste is a form of attention.</p>
+          <p>in this version, i trust that new perspectives do not erase me. they expand me.</p>
+          <p>i let the unknown be interesting instead of threatening.</p>
+        `
+        }
+    };
+
+    const overlay = document.getElementById("overlay");
+    const closeBtn = document.getElementById("closeBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSub = document.getElementById("modalSub");
+    const modalBody = document.getElementById("modalBody");
+
+    function openModal(key){
+        const item = FUTURES[key];
+        if(!item) return;
+        modalTitle.textContent = item.title;
+        modalSub.textContent = item.sub;
+        modalBody.innerHTML = item.body;
+        overlay.classList.add("open");
+        closeBtn.focus();
+    }
+
+    function closeModal(){
+        overlay.classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+        const node = e.target.closest(".node");
+        if(node){
+            openModal(node.dataset.open);
+            return;
+        }
+        if(e.target === overlay) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if(e.key === "Escape") closeModal();
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+
+    let audioCtx, osc, gain, playing = false;
+    const audioBtn = document.getElementById("audioBtn");
+
+    function startSound(){
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        osc = audioCtx.createOscillator();
+        gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 196;
+        gain.gain.value = 0.02;
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start();
+
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.25;
+        lfoGain.gain.value = 10;
+        lfo.connect(lfoGain).connect(osc.frequency);
+        lfo.start();
+
+        playing = true;
+        audioBtn.textContent = "sound: on";
+    }
+
+    function stopSound(){
+        try{ osc.stop(); }catch(e){}
+        try{ audioCtx.close(); }catch(e){}
+        playing = false;
+        audioBtn.textContent = "sound: off";
+    }
+
+    audioBtn.addEventListener("click", () => {
+        if(!playing) startSound();
+        else stopSound();
+    });
+</script>
+</body>
+</html>
